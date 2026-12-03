@@ -30,9 +30,6 @@ jobs:
         with:
           gradle-version: '9.6.0'
 
-      # GitHub-hosted Ubuntu images already contain Android SDK command-line tools.
-      # Avoid setup-android here: its automatic "sdkmanager tools" update fails
-      # on the runner's preinstalled command-line tools.
       - name: Accept Android SDK licenses
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
 
@@ -40,7 +37,7 @@ jobs:
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
             "platform-tools" \
-            "platforms;android-37-ext2" \
+            "platforms;android-36" \
             "build-tools;36.0.0"
 
       - name: Restore release signing key
