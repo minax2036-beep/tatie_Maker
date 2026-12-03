@@ -5,7 +5,11 @@ plugins {
 
 android {
     namespace = "com.minax333.tatiemmaker"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "com.minax333.tatiemmaker"
