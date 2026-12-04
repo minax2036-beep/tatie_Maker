@@ -33,3 +33,6 @@ GitHub Actionsの「Android APK」ワークフローが main へのpush、また
 4. 完了した実行を開き、Artifactsの YukkuriVoiceTester-debug をダウンロード
 
 署名鍵やGitHub Secretsは不要です。生成物はテスト用Debug APKです。
+
+
+JNIの注意: AquesTalk1のJavaラッパーは、SDKのネイティブシンボルに合わせてパッケージ名を aquestalk のまま使用しています。別のパッケージ名へ変更しないでください。
