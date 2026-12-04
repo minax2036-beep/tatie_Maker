@@ -1,66 +1,30 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.plugin.compose")
 }
-
 android {
-    namespace = "com.minax333.tatiemmaker"
-    compileSdk = 36
-
+    namespace = "jp.minax.yukkurivoicetester"
+    compileSdk = 34
     defaultConfig {
-        applicationId = "com.minax333.tatiemmaker"
-        minSdk = 24
-        targetSdk = 36
+        applicationId = "jp.minax.yukkurivoicetester"
+        minSdk = 25
+        targetSdk = 34
         versionCode = 1
         versionName = "0.1.0"
-    }
-
-    signingConfigs {
-        create("release") {
-            val keystorePath = System.getenv("ANDROID_KEYSTORE_PATH") ?: "release-key.jks"
-            storeFile = rootProject.file(keystorePath)
-            storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
-            keyAlias = System.getenv("ANDROID_KEY_ALIAS")
-            keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+        ndk {
+            abiFilters += listOf("arm64-v8a")
         }
     }
-
+    sourceSets {
+        getByName("main") {
+            jniLibs.srcDirs("src/main/jniLibs")
+        }
+    }
     buildTypes {
-        release {
-            signingConfig = signingConfigs.getByName("release")
-            isMinifyEnabled = false
-        }
-        debug {
-            applicationIdSuffix = ".debug"
-            versionNameSuffix = "-debug"
-        }
+        debug { isMinifyEnabled = false }
+        release { isMinifyEnabled = false }
     }
-
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
     }
-
-    buildFeatures {
-        compose = true
-    }
-}
-
-kotlin {
-    jvmToolchain(17)
-}
-
-dependencies {
-    val composeBom = platform("androidx.compose:compose-bom:2025.11.00")
-    implementation(composeBom)
-    androidTestImplementation(composeBom)
-
-    implementation("androidx.activity:activity-compose:1.12.0")
-    implementation("androidx.compose.ui:ui")
-    implementation("androidx.compose.ui:ui-graphics")
-    implementation("androidx.compose.ui:ui-tooling-preview")
-    implementation("androidx.compose.material3:material3")
-    implementation("androidx.compose.material:material-icons-extended")
-
-    debugImplementation("androidx.compose.ui:ui-tooling")
 }
