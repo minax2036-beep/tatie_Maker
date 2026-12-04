@@ -1,34 +1,35 @@
-# Yukkuri Maker
+# ゆっくりボイス Tester
 
-Android向けの、ゆっくり・SD特化の立ち絵組み立てアプリです。
+Android向けのAquesTalk音声テストアプリです。まずAquesTalk1を実装し、将来的にAquesTalk10も追加する予定です。
 
-## 開発構成
+## 現在の機能
 
-- Kotlin
-- Jetpack Compose
-- Android Canvas
-- Gradle
-- GitHub Actions
+- AquesTalk1 JNI呼び出し
+- 音声記号列と発話速度（50〜300%）の指定
+- WAV生成
+- 生成したWAVの再生
 
-## 方針
+通常の日本語文章を音声記号列へ変換する機能はまだありません。入力欄にはAquesTalkの仕様に合った音声記号列を入力してください。
 
-- ユーザーが用意したPNGパーツを読み込んで組み立てる
-- 自動配置と手動調整の両方に対応予定
-- レイヤー順は手動で管理
-- プロジェクトはJSONおよび `.ymaker` 形式に対応予定
-- PNG書き出しに対応予定
-- アプリには第三者のキャラクター素材を同梱しない
+## AquesTalk1ライブラリの配置
+
+公式SDKからARM64版のネイティブライブラリを取得し、次の場所へ配置します。
+
+app/src/main/jniLibs/arm64-v8a/libAquesTalk.so
+
+元のSDK内のファイルは aqtk1-adr/jniLibs/arm64-v8a/libAquesTalk.so です。
+
+注意: libAquesTalk.so はこのリポジトリには含めていません。SDKの利用条件を確認し、再配布が許可されている場合に限って追加してください。許可されていない場合は、Actions実行時に安全な方法でバイナリを渡す構成へ変更する必要があります。
+
+開発ライセンスキー・使用ライセンスキーをソースコードへ直接書かないでください。
 
 ## APKビルド
 
-GitHub Actions の **Android APK** ワークフローを実行します。
-署名済みRelease APKはActionsのArtifactsから取得できます。
+GitHub Actionsの「Android APK」ワークフローが main へのpush、または手動実行でDebug APKをビルドします。
 
-Repository Settings → Secrets and variables → Actions に以下を登録してください。
+1. GitHubリポジトリの Actions を開く
+2. Android APK を選択
+3. Run workflow を実行（push時は自動実行）
+4. 完了した実行を開き、Artifactsの YukkuriVoiceTester-debug をダウンロード
 
-- `ANDROID_KEYSTORE_BASE64`
-- `ANDROID_KEYSTORE_PASSWORD`
-- `ANDROID_KEY_ALIAS`
-- `ANDROID_KEY_PASSWORD`
-
-署名鍵（keystore）は絶対にリポジトリへコミットしないでください。紛失に備えて安全な場所にバックアップしてください。
+署名鍵やGitHub Secretsは不要です。生成物はテスト用Debug APKです。
