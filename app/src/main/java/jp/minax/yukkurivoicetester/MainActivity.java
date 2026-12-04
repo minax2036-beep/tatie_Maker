@@ -12,6 +12,7 @@ import android.widget.TextView;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import aquestalk.AquesTalk;
 
 public class MainActivity extends Activity {
     private EditText input;
